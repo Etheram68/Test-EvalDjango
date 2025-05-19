@@ -1,0 +1,52 @@
+# Python  
+*.py[cod]
+__pycache__/
+*.pyo  
+*.pyd  
+.Python  
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Django  
+*.log  
+*.sqlite3  
+db.sqlite3  
+/media  
+/staticfiles  
+/static/
+
+# IDEs et éditeurs de code  
+.idea/
+.vscode/
+*.sublime-project  
+*.sublime-workspace
+
+# Environnement virtuel  
+.env  
+*.env
+
+# fichiers de cache  
+*.pyc  
+*.pyo  
+*.pyd  
+__pycache__/
+
+# fichiers de configuration locaux  
+.local_settings.py  
+settings_local.py
+
+# Installation des dépendances  
+pip-log.txt  
+pip-delete-this-directory.txt
+
+# Fichiers de sauvegarde  
+*~ 
+*.bak  
+*.orig
+
+# Système de fichiers  
+.DS_Store  
+Thumbs.db
