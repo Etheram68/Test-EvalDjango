@@ -6,6 +6,6 @@ def list_adult_users() -> QuerySet[RandomUser]:
     """Return a queryset of adult users."""
     return (
         RandomUser.objects.adults()
-        .alphabetical()
+        .order_by_username()
         .only("first_name", "last_name", "age", "thumbnail_url")
     )
