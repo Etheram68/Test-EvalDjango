@@ -1,9 +1,9 @@
-from collections.abstract import Mapping
-from dataClasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Self
 
-from .exeptions import InvalidProfile
+from .exceptions import InvalidProfile
 
 def _parse_dt(value: str) -> datetime:
     """Parse a datetime string into a datetime object."""
