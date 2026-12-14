@@ -1,0 +1,26 @@
+{%if profile%}
+<article class="card">
+  <img
+    class="card__thumb"
+    src="{{ profile.thumbnail_url }}"
+    width="72"
+    height="72"
+    alt="Photo de {{ profile.first_name }} {{ profile.last_name }}"
+    referrerpolicy="no-referrer"
+  />
+  <div>
+    <h3>
+      {{ profile.title }} {{ profile.first_name }} {{ profile.last_name }}
+    </h3>
+    <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+    <dl>
+      <dt>Âge actuel</dt>
+      <dd>{{ profile.age }} ans</dd>
+      <dt>Âge à l'inscription</dt>
+      <dd>{{ profile.age_at_registration }} ans</dd>
+    </dl>
+  </div>
+</article>
+{%else%}
+<p>No profile data available.</p>
+{%endif%}
