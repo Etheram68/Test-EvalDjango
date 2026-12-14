@@ -1,3 +1,6 @@
+"""HTTP clients used to obtain profiles from external services."""
+
+
 from typing import Protocol
 
 import requests
@@ -6,12 +9,27 @@ from .exceptions import InvalidProfile, ProfileUnavailable
 from .schemas import Profile
 
 class ProfileClient(Protocol):
-    """Protocol for a profile client."""
+    """Interface of anything able to provide a :class:`Profile`.
 
-    def fetch(self) -> Profile: ...
+    Services depend on this protocol, so tests can inject a fake client.
+    """
+
+    def fetch(self) -> Profile:
+        """Return one profile.
+
+        Raises:
+            ProfileUnavailable: If the source cannot be reached.
+            InvalidProfile: If the source returns unusable data.
+        """
+        ...
 
 class RandomUserClient:
-    """Client for fetching random user profiles from the Random User API."""
+    """HTTP client for the Random User API (https://randomuser.me).
+
+    Args:
+        session: Optional ``requests.Session`` to reuse connections or to mock.
+        timeout: Seconds to wait for the API before giving up.
+    """
 
     URL = "https://randomuser.me/api/"
     MAX_BYTES = 100_000
@@ -21,7 +39,16 @@ class RandomUserClient:
         self._timeout = timeout
 
     def fetch(self) -> Profile:
-        """Fetch a random user profile from the Random User API."""
+        """Fetch one random profile from the API.
+
+        Returns:
+            The profile built from the first result.
+
+        Raises:
+            ProfileUnavailable: On network error, timeout, HTTP error status
+                or response larger than ``MAX_BYTES``.
+            InvalidProfile: If the JSON is malformed or fields are missing.
+        """
         try:
             response = self._session.get(self.URL, timeout=self._timeout, stream=True)
             response.raise_for_status()
