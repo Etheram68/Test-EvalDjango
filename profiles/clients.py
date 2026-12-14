@@ -17,8 +17,8 @@ class RandomUserClient:
     MAX_BYTES = 100_000
 
     def __init__(self, session: requests.Session | None = None, timeout: float = 5.0) -> None:
-       self._session = session or requests.Session()
-       self._timeout = timeout
+        self._session = session or requests.Session()
+        self._timeout = timeout
 
     def fetch(self) -> Profile:
         """Fetch a random user profile from the Random User API."""
