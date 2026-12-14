@@ -1,9 +1,7 @@
-from typing import List
+from collections.abc import Iterable
 
+def sum_of_even_squares(numbers: Iterable[int]) -> int:
+    """Return the sum of squares of even numbers in the given iterable."""
+    return sum(x**2 for x in numbers if x % 2 == 0)
 
-def process_numbers(numbers: List[int]) -> int:
-    result = sum(
-        (number ** 2 if number % 2 == 0 else 0)
-        for index, number in enumerate(numbers)
-    )
-    return result
+process_numbers = sum_of_even_squares
