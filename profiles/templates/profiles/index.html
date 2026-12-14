@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Instructions de Test</title>
     <link rel="stylesheet" href="{% static 'styles.css' %}" />
+    <script type="module" src="{% static 'profiles/profile.js' %}"></script>
   </head>
 
   <body>
@@ -19,7 +20,7 @@
       </li>
 
       <li>
-        <h2>2. Débogage Pytho</h2>
+        <h2>2. Débogage Python</h2>
         <p>
           Ici, il y a un bogue qui empêche d'afficher la photo d'une
           personne.<br />
@@ -30,34 +31,17 @@
           inscription.
         </p>
         <div class="profile" id="profile" aria-live="polite">
-          {% if profile %}
-          <article class="card">
-            <img
-              class="card__thumb"
-              src="{{ profile.thumbnail_url }}"
-              width="72"
-              height="72"
-              alt="Photo de {{ profile.first_name }} {{ profile.last_name }}"
-              referrerpolicy="no-referrer"
-            />
-            <div>
-              <h3>
-                {{ profile.title }} {{ profile.first_name }} {{
-                profile.last_name }}
-              </h3>
-              <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
-              <dl>
-                <dt>Âge actuel</dt>
-                <dd>{{ profile.age }} ans</dd>
-                <dt>Âge à l'inscription</dt>
-                <dd>{{ profile.age_at_registration }} ans</dd>
-              </dl>
-            </div>
-          </article>
-          {% else %}
-          <p>Aucun utilisateur trouvé.</p>
-          {% endif %}
+          {% include "profiles/_card.html" with profile=profile %}
         </div>
+        <button
+          type="button"
+          id="refresh"
+          class="btn"
+          data-url="{% url 'profiles:refresh' %}"
+          data-csrf="{{ csrf_token }}"
+        >
+          Nouveau profil
+        </button>
       </li>
 
       <li>
@@ -74,6 +58,15 @@
         dans l'ordre alphabétique pour les noms de famille, mais
         anti-alphabétique pour les prénoms, tout en filtrant uniquement les
         personnes majeures.<br />
+        <button
+          type="button"
+          id="load-users"
+          class="btn"
+          data-url="{% url 'profiles:users' %}"
+        >
+          Afficher les majeurs
+        </button>
+        <ul id="users" hidden></ul>
       </li>
 
       <li>
