@@ -10,17 +10,25 @@
   </head>
 
   <body>
-    <h1>Evaluation Django</h1>
+    <header class="hero">
+      <p class="hero__eyebrow">Test technique</p>
+      <h1>Évaluation Django</h1>
+      <p class="hero__lead">
+        Six missions pour éprouver JavaScript, HTML, CSS et Django.
+      </p>
+    </header>
 
-    <ul>
-      <li>
-        <h2>1. Présentation</h2>
+    <main class="steps">
+      <section class="step">
+        <span class="step__num">1</span>
+        <h2>Présentation</h2>
         Vous trouverez ci-dessous une liste de tâches de difficultés variées,
         afin d'évaluer votre maitrise de : Javascript, HTML, CSS et Django.
-      </li>
+      </section>
 
-      <li>
-        <h2>2. Débogage Python</h2>
+      <section class="step step--wide">
+        <span class="step__num">2</span>
+        <h2>Débogage Python</h2>
         <p>
           Ici, il y a un bogue qui empêche d'afficher la photo d'une
           personne.<br />
@@ -42,10 +50,11 @@
         >
           Nouveau profil
         </button>
-      </li>
+      </section>
 
-      <li>
-        <h2>3. Création d'une application Django</h2>
+      <section class="step">
+        <span class="step__num">3</span>
+        <h2>Création d'une application Django</h2>
         Démontrez nous que vous maîtrisez jinja et Django en générale.<br />
         Votre mission sera de créer une application dans le projet qui
         s'occupera du profil ci-dessus et de son affichage.<br /><br />
@@ -61,36 +70,39 @@
         <button
           type="button"
           id="load-users"
-          class="btn"
+          class="btn btn--ghost"
           data-url="{% url 'profiles:users' %}"
         >
           Afficher les majeurs
         </button>
-        <ul id="users" hidden></ul>
-      </li>
+        <ul id="users" class="users" hidden></ul>
+      </section>
 
-      <li>
-        <h2>4. Pourquoi pas du Javascript ?</h2>
+      <section class="step">
+        <span class="step__num">4</span>
+        <h2>Pourquoi pas du Javascript ?</h2>
         Que pourriez-vous nous proposer pour rendre plus dynamique cette page
         ?<br />
-      </li>
+      </section>
 
-      <li>
-        <h2>5. Optimisation</h2>
+      <section class="step">
+        <span class="step__num">5</span>
+        <h2>Optimisation</h2>
         On vous a mis à disposition une fonction nommée 'process_numbers'.<br />
         Celle-ci n'est pas documentée, donc c'est à vous d'ajouter une docstring
         si vous arrivez à la trouver et à comprendre son utilité.<br />
         N'hésitez pas à proposer une clarification du code.
-      </li>
+      </section>
 
-      <li>
-        <h2>6. Un peu de design</h2>
+      <section class="step">
+        <span class="step__num">6</span>
+        <h2>Un peu de design</h2>
         Si vous avez encore un peu de temps à nous accorder, votre dernière
         mission sera de proposer une disposition et un style plus élégant que
         cette page monotone.<br />
         Mettez en avant vos connaissances en HTML/CSS et faites preuve
         d'imagination...
-      </li>
-    </ul>
+      </section>
+    </main>
   </body>
 </html>
